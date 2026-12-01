@@ -6,5 +6,5 @@ openpyxl==3.1.5
 lxml==6.2.0
 et-xmlfile==2.0.0
 Pillow==13.0.0
-XlsxWriter==3.2.9
+XlsxWriter==3.3.4
 typing_extensions==4.16.0
