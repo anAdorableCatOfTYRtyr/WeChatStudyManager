@@ -25,7 +25,7 @@ def choose_library_keywords(parent, group: str, field: str, existing: str) -> li
 
     search = QLineEdit()
     search.setAccessibleName("搜索课程词库")
-    search.setPlaceholderText("搜索课程、课号或知识点，例如 中国人民大学 或 进程调度")
+    search.setPlaceholderText("搜索课程、课号或知识点，例如 数据库系统 或 进程调度")
     text_mode = QPushButton("文本比对")
     text_mode.setCheckable(True)
     search_row = QHBoxLayout()
@@ -128,7 +128,7 @@ def choose_library_keywords(parent, group: str, field: str, existing: str) -> li
         )
         if name in RUC_COURSES:
             labels = "、".join(f"{title}（{code}）" for title, code in RUC_COURSES[name])
-            summary.setText(f"{summary.text()}\n中国人民大学 2021 级公开方案：{labels}")
+            summary.setText(f"{summary.text()}\n课程别名与编号：{labels}")
         hits = text_hits.get(name, ())
         if hits:
             summary.setText(f"{summary.text()}\n文本命中：" + "、".join(hits[:10]))

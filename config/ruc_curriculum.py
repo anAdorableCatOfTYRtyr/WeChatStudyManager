@@ -1,9 +1,9 @@
-"""Course labels from RUC's public 2021 science and engineering plan."""
+"""Course aliases, course codes, and supplemental keyword packs."""
 
 from config.cs_curriculum import Course
 
 
-# Catalogue name -> official course name and code from the published plan.
+# Catalogue name -> course aliases and codes.
 RUC_COURSES = {
     "高等数学": (("高等数学Ⅰ", "BBSMMSC001"), ("高等数学Ⅱ", "BBSMMSC002")),
     "高等代数": (("高等代数Ⅰ", "BBSMMSB001"), ("高等代数Ⅱ", "BBSMMSB002"), ("线性代数", "BBSMMSC003")),

@@ -389,28 +389,3 @@ $env:QT_QPA_PLATFORM = "offscreen"
 默认构建输出在 `release`。构建脚本需要一个尚未包含同名交付包的输出位置。升级便携版时，退出旧版并在新文件夹解压，然后打开新版本，原来的资料库和应用数据在程序目录之外。
 
 测试后关闭该 PowerShell，避免练习配置和离屏界面设置影响日常启动。源码分发流程见 [开源发布核对](docs/开源发布核对.md)。
-
-## 词库参考资料
-
-内置词库可离线使用。计算机科学与技术词库覆盖常见数理基础、程序设计、算法理论、软硬件系统、方向选修和通识实践。各校课程名称、学分和选修要求以本校培养方案为准。
-
-### 中国人民大学参考课程
-
-在文件名或正文词库搜索「中国人民大学」「人大」或课程编号，即可筛选这批课程。它们采用人大公开的 2021 级理工学科培养方案中的计算机科学与技术专业核心课程及部分部类课程名称。正文候选词为整理资料而提炼。数据库主题另参考人大官方课程大纲。不同入学年份及图灵拔尖班的修读要求以学校发布为准。[人大 2021 级公开培养方案](https://math.ruc.edu.cn/docs/2021-11/758dc40f646e4d2983735c7540f7fd81.pdf) · [人大数据库系统概论教学大纲](https://chinadb.ruc.edu.cn/home/nav/3/sub/3/)
-
-计算机科学与技术的课程范围和分类参考以下资料。
-
-- [清华大学计算机科学与技术专业 2025 级本科培养方案](https://www.cs.tsinghua.edu.cn/__local/6/15/61/AFBB5BAF0518D6005689D5BCAFC_834D3C50_33583.pdf)
-- [云南大学计算机科学与技术专业 2025 年本科人才培养方案](https://www.ise.ynu.edu.cn/media/pdf_files/01_%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6%E4%B8%8E%E6%8A%80%E6%9C%AF.pdf)
-- [北京交通大学计算机科学与技术学院 2025 级培养方案](https://cs.bjtu.edu.cn/docs/2026-05/bb29a34d13074d058ffa47e35b2cbd01.pdf)
-- [北师港浸大计算机科学与技术 2024 级课程设置](https://fst.bnbu.edu.cn/cst/students/undergraduate_studies/curriculum.htm)
-- [哈尔滨工业大学计算机科学与技术专业本科培养方案](https://computing.hit.edu.cn/_upload/article/files/8f/53/a5532b7e482c90692a0a0340de30/7f6c7ae5-bb39-416f-b781-8b51ba0b8c28.pdf)
-- [ACM／IEEE-CS／AAAI CS2023 的 17 个知识领域](https://csed.acm.org/knowledge-areas/)
-
-课程概念根据以下公开大纲和常见文件名整理。「通用文件名」词库可手动挑选，两门课同时命中时由你确认归属。
-
-- 高等数学 [A2《高等数学》课程标准](https://www.jscfa.edu.cn/jcb/2019/0904/c978a13720/page.htm)
-- 线性代数 [复旦大学线性代数教学大纲](https://jwc.fudan.edu.cn/_upload/article/files/d4/56/707002a8413b8a3cc690244c1118/b3cad85d-003d-4623-9725-27d76a681783.pdf)
-- 习概 [新乡学院课程教学大纲](https://skb.xxu.edu.cn/info/1081/1917.htm)
-- C 语言 [中国海洋大学 C 语言程序设计课程大纲](https://tcfc.ouc.edu.cn/2023/1007/c7264a444078/page.htm)
-- C++ [内蒙古大学面向对象程序设计课程](https://ai.imu.edu.cn/aiWiki/%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E8%AF%BE%E7%A8%8B)
