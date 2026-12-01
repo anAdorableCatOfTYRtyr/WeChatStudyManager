@@ -1,5 +1,3 @@
-import os
-import subprocess
 import sys
 import unittest
 from functools import partial
@@ -24,31 +22,23 @@ from ui.library_search import LibrarySearchDialog
 class DesktopShortcutTests(unittest.TestCase):
     def test_source_shortcut_uses_project_icon(self):
         with TemporaryDirectory() as workspace:
-            root = Path(workspace).resolve()
-            launcher = root / "start.cmd"
+            root = Path(workspace).resolve() / "资料目录"
+            root.mkdir()
+            launcher = root / "启动.cmd"
             launcher.write_text("@echo off\n", encoding="ascii")
-            link, created = create_desktop_shortcut(launcher, desktop=root, icon=desktop.APP_ICON)
+            icon = root / "归档图标.ico"
+            icon.write_bytes(desktop.APP_ICON.read_bytes())
+            link, created = create_desktop_shortcut(launcher, desktop=root, icon=icon)
             self.assertTrue(created)
-
-            powershell = Path(os.environ.get("SystemRoot", r"C:\Windows")) / (
-                "System32/WindowsPowerShell/v1.0/powershell.exe"
-            )
-            read_icon = (
-                "[Console]::OutputEncoding = [Text.UTF8Encoding]::new(); "
-                "$shell = New-Object -ComObject WScript.Shell; "
-                "$shell.CreateShortcut($env:WSM_TEST_SHORTCUT).IconLocation"
-            )
-            result = subprocess.run(
-                [str(powershell), "-NoProfile", "-NonInteractive", "-Command", read_icon],
-                env={**os.environ, "WSM_TEST_SHORTCUT": str(link)},
-                capture_output=True, check=True, encoding="utf-8", timeout=15,
-                creationflags=subprocess.CREATE_NO_WINDOW,
-            )
-            icon_path, index = result.stdout.strip().rsplit(",", 1)
-            self.assertEqual(Path(icon_path), desktop.APP_ICON.resolve())
-            self.assertEqual(index, "0")
+            self.assertEqual(link.parent, root)
 
             original = link.read_bytes()
+            # MS-SHLLINK header: Unicode description, working directory and icon location.
+            self.assertEqual(original[:4], b"\x4c\x00\x00\x00")
+            self.assertEqual(int.from_bytes(original[20:24], "little") & 0xD4, 0xD4)
+            self.assertEqual(int.from_bytes(original[56:60], "little", signed=True), 0)
+            self.assertIn(launcher.name.encode("utf-16-le"), original)
+            self.assertIn(str(icon).encode("utf-16-le"), original)
             self.assertEqual(create_desktop_shortcut(launcher, desktop=root), (link, False))
             self.assertEqual(link.read_bytes(), original)
 
