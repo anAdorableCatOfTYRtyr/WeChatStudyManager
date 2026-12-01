@@ -12,7 +12,7 @@ class WatchTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        root = Path(temp.name)
+        root = Path(temp.name).resolve()
         self.log = root / "logs" / "archive.jsonl"
         log_patch = patch.object(watcher, "ARCHIVE_LOG", self.log)
         log_patch.start()
@@ -97,10 +97,13 @@ class WatchTests(unittest.TestCase):
             self.assertFalse((folder / new.name).exists())
             return folder / new.name
 
-        with patch.object(watcher.time, "sleep", side_effect=sleep):
-            with patch("ui.archive_dialog.confirm_archive", side_effect=confirm) as prompt:
-                with self.assertRaises(KeyboardInterrupt):
-                    watcher.watch(self.source, self.target, popup=True)
+        with (
+            patch.object(watcher.time, "sleep", side_effect=sleep),
+            patch("ui.archive_dialog.confirm_archive", side_effect=confirm) as prompt,
+            patch("ui.archive_dialog.show_move_error", side_effect=AssertionError),
+        ):
+            with self.assertRaises(KeyboardInterrupt):
+                watcher.watch(self.source, self.target, popup=True)
         prompt.assert_called_once()
         self.assertTrue(new.exists())
         with ZipFile(folder / new.name) as archive:

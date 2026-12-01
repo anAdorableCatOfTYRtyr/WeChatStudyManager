@@ -24,7 +24,7 @@ from ui.library_search import LibrarySearchDialog
 class DesktopShortcutTests(unittest.TestCase):
     def test_source_shortcut_uses_project_icon(self):
         with TemporaryDirectory() as workspace:
-            root = Path(workspace)
+            root = Path(workspace).resolve()
             launcher = root / "start.cmd"
             launcher.write_text("@echo off\n", encoding="ascii")
             link, created = create_desktop_shortcut(launcher, desktop=root, icon=desktop.APP_ICON)

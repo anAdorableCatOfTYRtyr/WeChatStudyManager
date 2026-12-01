@@ -38,6 +38,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m pip check
       - name: Check tracked source and run tests
+        timeout-minutes: 4
         run: |
           $env:WSM_DATA_HOME = Join-Path $env:RUNNER_TEMP 'wsm-tests'
           python -B packaging/make_source_release.py
