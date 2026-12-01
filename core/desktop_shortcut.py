@@ -2,6 +2,7 @@ import ctypes
 import os
 import subprocess
 import sys
+from base64 import b64encode
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import UUID
@@ -12,15 +13,21 @@ DESKTOP_FOLDER_ID = UUID("B4BFCC3A-DB2C-424C-B029-7FE99A87C641")
 
 _SAVE_SHORTCUT = """
 $ErrorActionPreference = 'Stop'
-$shell = New-Object -ComObject WScript.Shell
-$link = $shell.CreateShortcut($env:WSM_SHORTCUT_FILE)
-$link.TargetPath = $env:WSM_SHORTCUT_TARGET
-$link.WorkingDirectory = [IO.Path]::GetDirectoryName($env:WSM_SHORTCUT_TARGET)
-$link.Description = $env:WSM_SHORTCUT_DESCRIPTION
-if ($env:WSM_SHORTCUT_ICON) {
-    $link.IconLocation = $env:WSM_SHORTCUT_ICON + ',0'
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new()
+try {
+    $shell = New-Object -ComObject WScript.Shell
+    $link = $shell.CreateShortcut($env:WSM_SHORTCUT_FILE)
+    $link.TargetPath = $env:WSM_SHORTCUT_TARGET
+    $link.WorkingDirectory = [IO.Path]::GetDirectoryName($env:WSM_SHORTCUT_TARGET)
+    $link.Description = $env:WSM_SHORTCUT_DESCRIPTION
+    if ($env:WSM_SHORTCUT_ICON) {
+        $link.IconLocation = $env:WSM_SHORTCUT_ICON + ',0'
+    }
+    $link.Save()
+} catch {
+    [Console]::Error.WriteLine($_.Exception.Message)
+    exit 1
 }
-$link.Save()
 """
 
 
@@ -79,15 +86,18 @@ def create_desktop_shortcut(
             "WSM_SHORTCUT_DESCRIPTION": link.stem,
             "WSM_SHORTCUT_ICON": str(icon.resolve()) if icon is not None and icon.is_file() else "",
         }
+        command = b64encode(_SAVE_SHORTCUT.encode("utf-16-le")).decode("ascii")
         try:
             result = subprocess.run(
-                [str(powershell), "-NoProfile", "-NonInteractive", "-Command", _SAVE_SHORTCUT],
+                [str(powershell), "-NoProfile", "-NonInteractive", "-EncodedCommand", command],
                 env=env, capture_output=True, timeout=15, creationflags=subprocess.CREATE_NO_WINDOW,
             )
         except subprocess.TimeoutExpired as error:
             raise OSError("Windows 创建桌面快捷方式超时。") from error
         if result.returncode != 0 or not prepared.is_file():
-            raise OSError(f"Windows 无法保存快捷方式（退出代码 {result.returncode}）。")
+            detail = result.stderr.decode("utf-8", errors="replace").strip()
+            message = f"Windows 无法保存快捷方式（退出代码 {result.returncode}）。"
+            raise OSError(f"{message}\n{detail}" if detail else message)
         try:
             prepared.rename(link)
         except FileExistsError:
